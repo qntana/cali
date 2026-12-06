@@ -1,0 +1,11 @@
+<?php $__env->startSection('title','Pesanan '.$order->code); ?>
+<?php $__env->startSection('content'); ?>
+<div class="row g-3"><div class="col-lg-8"><div class="bg-white p-3"><table class="table"><thead><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr></thead><tbody>
+<?php $__currentLoopData = $order->details; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td><?php echo e($d->product_name); ?></td><td>Rp <?php echo e(number_format($d->price,0,',','.')); ?></td><td><?php echo e($d->qty); ?></td><td>Rp <?php echo e(number_format($d->subtotal,0,',','.')); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+</tbody><tfoot><tr><th colspan="3" class="text-end">Total</th><th>Rp <?php echo e(number_format($order->total,0,',','.')); ?></th></tr></tfoot></table></div></div>
+<div class="col-lg-4"><div class="bg-white p-3"><p class="mb-1"><b><?php echo e($order->customer_name); ?></b><br><small><?php echo e($order->customer_phone); ?></small><?php echo e($order->user_id ? '' : ' (tamu)'); ?></p><p class="small"><b><?php echo e($order->order_type==='takeaway' ? 'Takeaway' : 'Dine-in, Meja '.($order->table->number ?? '-')); ?></b><br>Bayar: <?php echo e(strtoupper($order->payment_method)); ?><br><?php echo e($order->note); ?></p>
+<form method="POST" action="<?php echo e(route('staff.orders.status',$order)); ?>"><?php echo csrf_field(); ?> <?php echo method_field('PATCH'); ?><label class="form-label">Status</label>
+<select name="status" class="form-select mb-2"><?php $__currentLoopData = \App\Models\Order::STATUSES; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $s): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($s); ?>" <?php if($order->status==$s): echo 'selected'; endif; ?>><?php echo e(ucfirst($s)); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select><button class="btn btn-cali w-100">Update Status</button></form></div></div></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.staff', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\cali\resources\views/staff/orders/show.blade.php ENDPATH**/ ?>

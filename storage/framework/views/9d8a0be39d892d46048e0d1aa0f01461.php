@@ -1,0 +1,10 @@
+<?php $__env->startSection('title','Pesanan '.$order->code); ?>
+<?php $__env->startSection('content'); ?>
+<div class="container"><h1><?php echo e($order->code); ?></h1><p><?php echo $__env->make('partials.status',['s'=>$order->status], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?> &nbsp; <?php echo e($order->created_at->format('d M Y H:i')); ?> &middot; <?php echo e(strtoupper($order->payment_method)); ?>&middot; <?php if($order->order_type==='takeaway'): ?>Takeaway <?php else: ?> Dine-in <?php if($order->table): ?>- Meja <?php echo e($order->table->number); ?><?php endif; ?> <?php endif; ?></p>
+<table class="table"><thead><tr><th>Produk</th><th>Harga</th><th>Qty</th><th>Subtotal</th></tr></thead><tbody>
+<?php $__currentLoopData = $order->details; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $d): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td><?php echo e($d->product_name); ?></td><td>Rp <?php echo e(number_format($d->price,0,',','.')); ?></td><td><?php echo e($d->qty); ?></td><td>Rp <?php echo e(number_format($d->subtotal,0,',','.')); ?></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+</tbody><tfoot><tr><th colspan="3" class="text-end">Total</th><th>Rp <?php echo e(number_format($order->total,0,',','.')); ?></th></tr></tfoot></table>
+<?php if($order->note): ?><p class="text-muted">Catatan: <?php echo e($order->note); ?></p><?php endif; ?><a href="<?php echo e(auth()->check()&&auth()->user()->role==='customer'?route('orders'):route('home')); ?>">Kembali</a></div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\cali\resources\views/orders/show.blade.php ENDPATH**/ ?>

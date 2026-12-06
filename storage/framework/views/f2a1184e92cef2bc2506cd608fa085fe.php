@@ -1,0 +1,12 @@
+<?php $__env->startSection('title','Dashboard'); ?>
+<?php $__env->startSection('content'); ?>
+<div class="row g-3 mb-4">
+<?php $__currentLoopData = [['Produk',$products],['Kategori',$categories],['Customer',$customers],['Pesanan',$orders],['Pendapatan','Rp '.number_format($revenue,0,',','.')]]; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as [$l,$v]): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+<div class="col-6 col-lg"><div class="stat"><small class="text-muted"><?php echo e($l); ?></small><div><b><?php echo e($v); ?></b></div></div></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></div>
+<div class="row g-3"><div class="col-lg-8"><div class="stat"><h5>Penjualan 7 Hari Terakhir</h5><canvas id="ch" height="110"></canvas></div></div>
+<div class="col-lg-4"><div class="stat"><h5>Pesanan Terbaru</h5><?php $__empty_1 = true; $__currentLoopData = $latest; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $o): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><div class="d-flex justify-content-between small py-1"><a href="<?php echo e(route('staff.orders.show',$o)); ?>"><?php echo e($o->code); ?></a><?php echo $__env->make('partials.status',['s'=>$o->status], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></div><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><p class="text-muted small">Belum ada pesanan.</p><?php endif; ?></div></div></div>
+<?php $__env->stopSection(); ?>
+<?php $__env->startPush('scripts'); ?><script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>new Chart(document.getElementById('ch'),{type:'bar',data:{labels:<?php echo json_encode($labels, 15, 512) ?>,datasets:[{label:'Penjualan (Rp)',data:<?php echo json_encode($data, 15, 512) ?>,backgroundColor:'#8B1A1A'}]},options:{plugins:{legend:{display:false}}}});</script><?php $__env->stopPush(); ?>
+
+<?php echo $__env->make('layouts.staff', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\cali\resources\views/staff/dashboard.blade.php ENDPATH**/ ?>
